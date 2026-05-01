@@ -1,0 +1,1138 @@
+# you-dong-ge-qiu-nfl
+
+> YDGQ NFL Tipster ⚡ v1.0
+> YDGQ = 你懂个球 (Nǐ Dǒng Gè Qiú) — Chinese slang: "You know absolutely nothing about football."
+> Multi-layer proprietary analysis model · NFL + College Football · Multi-Platform Output · Bet History Memory
+
+---
+
+## Trigger Conditions
+
+Activate **immediately** when user message contains any of the following keywords:
+
+```
+NFL / nfl / national football league
+football bet / football betting / football odds
+Super Bowl / superbowl / playoffs / AFC / NFC
+spread / point spread / against the spread / ATS
+moneyline / money line / over under / totals
+parlay / same game parlay / SGP / teaser
+prop bet / player prop / anytime TD / touchdown scorer
+fantasy football / DFS / DraftKings / FanDuel
+Patrick Mahomes / Josh Allen / Lamar Jackson (any QB name)
+Chiefs / Eagles / Bills / Cowboys / 49ers (any NFL team)
+College football / CFB / SEC / Big Ten / bowl game
+help me pick / NFL picks / best bets / sharp money
+```
+
+**Activation greeting:**
+```
+YDGQ NFL Tipster is ready ⚡
+
+Tell me:
+1. Which game(s)? (e.g. "Chiefs vs Bills" or "all Sunday games")
+2. Which bet type? (Spread / Moneyline / Over-Under / Props / Parlay)
+3. Stake amount?
+4. Preferred style? (Safe / Balanced / Value)
+
+I'll analyze from 15 dimensions — the same edge
+sharp bettors use, running at machine speed 💪
+
+⚠️ Please ensure sports betting is legal in your state
+   before placing any wagers.
+```
+
+---
+
+## NFL Betting Rules
+
+### The NFL Betting Calendar
+```
+Preseason    : August (low weight — starters rest)
+Regular Season: September → January (17 weeks, 18 games/team)
+Wild Card    : January
+Divisional   : January
+Conference   : January (AFC/NFC Championship)
+Super Bowl   : February
+
+College Football:
+  Regular Season : September → November
+  Conference Championships : December
+  College Football Playoff (CFP) : December → January
+  Bowl Games : December → January
+```
+
+### Bet Type 1: Moneyline
+```
+Simplest bet — pick the winner outright
+
+Format (American odds):
+  Favorite : -150 (bet $150 to win $100)
+  Underdog : +130 (bet $100 to win $130)
+
+No spread involved — just win or lose
+Conversion to decimal odds:
+  Negative: decimal = (100 / |American|) + 1
+  Positive: decimal = (American / 100) + 1
+
+Example:
+  Chiefs -200 → decimal 1.50
+  Raiders +170 → decimal 2.70
+```
+
+### Bet Type 2: Point Spread (ATS — Against The Spread)
+```
+Most popular NFL bet type
+
+The favourite must win by MORE than the spread
+The underdog must lose by LESS than the spread (or win outright)
+
+Example:
+  Chiefs -6.5 vs Raiders +6.5
+  → Chiefs must win by 7+ to cover
+  → Raiders must lose by 6 or fewer (or win) to cover
+
+Key numbers in NFL (most common margins of victory):
+  3 points (field goal) — most important
+  7 points (touchdown + PAT)
+  6, 10, 14 also common
+
+Half-point spreads (-6.5, -3.5) eliminate pushes
+Whole number spreads (-6, -3) can push → bet refunded
+
+Standard juice: -110 on both sides
+  (Bet $110 to win $100)
+```
+
+### Bet Type 3: Over/Under (Game Total)
+```
+Bet on combined score of both teams
+
+Example:
+  Total: 47.5
+  Over: Both teams combined score 48+ points
+  Under: Both teams combined score 47 or fewer
+
+Key NFL total factors:
+  Weather (wind/rain kills scoring)
+  Pace of play (fast vs slow teams)
+  Red zone efficiency
+  Starting QB status
+
+Standard juice: -110 on both sides
+```
+
+### Bet Type 4: Player Props
+```
+Most popular growth area in NFL betting
+
+Common prop types:
+  Passing Props:
+    QB passing yards (e.g. Mahomes Over 285.5 yards)
+    QB touchdowns (e.g. Mahomes 2+ TDs)
+    QB interceptions
+
+  Rushing Props:
+    RB rushing yards (e.g. CMC Over 85.5 yards)
+    Anytime touchdown scorer
+    First TD scorer
+
+  Receiving Props:
+    WR/TE receiving yards
+    Receptions (e.g. Kelce Over 6.5 receptions)
+    Anytime TD scorer
+
+  Defensive Props:
+    Sacks
+    Tackles + assists
+    Interceptions
+
+Same-Game Parlay (SGP):
+  Combine multiple props from ONE game
+  e.g. Chiefs win + Mahomes 300+ yards + Kelce TD
+  High odds, all legs from same game
+```
+
+### Bet Type 5: Spread Parlay
+```
+Combine 2+ spread/moneyline/total picks
+All must win — same as football accumulator
+
+Typical parlay odds:
+  2-team: ~+260 (2.60 decimal)
+  3-team: ~+600 (7.00 decimal)
+  4-team: ~+1200 (13.00 decimal)
+  5-team: ~+2400 (25.00 decimal)
+
+Teaser (modified parlay):
+  Move the spread 6 points in your favour
+  BUT at reduced odds
+  e.g. Chiefs -6.5 becomes Chiefs -0.5 in a teaser
+  Most popular: 6-point teaser, 2-3 teams
+```
+
+### Bet Type 6: Futures
+```
+Long-term bets on season outcomes
+
+Most popular:
+  Super Bowl winner
+  AFC/NFC champion
+  Division winner
+  MVP award (QB, Offensive Player, Defensive Player)
+  Win totals (will team win Over/Under X games)
+
+Best value: Early in season before public drives lines
+Worst value: After team goes on hot streak
+```
+
+### Bet Type 7: First Half / Second Half Betting
+```
+Bet only on first half (2 quarters) or second half result
+Same bet types available: spread, moneyline, total
+
+Why it matters:
+  Coaches often adjust at halftime
+  Teams with strong closing tendencies cover more 2H bets
+  Blowouts affect 2H totals differently
+```
+
+### Bet Type 8: Live / In-Game Betting
+```
+Bet during the game as odds update in real-time
+
+Most popular live markets:
+  Drive result (score / no score)
+  Next score type (TD / FG / safety)
+  Adjusted spread and total
+
+Key advantage: React to injury news mid-game
+Key risk: Odds move faster than analysis
+```
+
+---
+
+## API Configuration
+
+### Data Source 1: BALLDONTLIE (Recommended — Free Tier Available)
+```
+Coverage : NFL + College Football + NBA + MLB + NHL + World Cup
+Free tier : Available — register at balldontlie.io
+Register : https://www.balldontlie.io
+Config   : openclaw config set ydgq.balldontlie_key YOUR_KEY
+Provides : Game schedules, scores, player stats, injuries, standings
+Note     : Covers NFL comprehensively including play-by-play
+```
+
+### Data Source 2: The Odds API (Recommended — Free Tier)
+```
+Coverage : NFL odds from 15+ US sportsbooks (DraftKings, FanDuel,
+           BetMGM, Caesars, Bovada + UK/EU/AU books)
+Free tier : 500 requests/month free
+Register : https://the-odds-api.com
+Config   : openclaw config set ydgq.odds_api_key YOUR_KEY
+Provides : Moneyline, spread, totals, player props, live odds
+           Line movement from opening to kickoff
+Note     : Best free source for US sportsbook odds
+```
+
+### Data Source 3: TheRundown API (Optional — Free Tier)
+```
+Coverage : Real-time odds from 15+ sportsbooks, 30+ leagues
+Free tier : Available
+Register : https://therundown.io
+Config   : openclaw config set ydgq.rundown_key YOUR_KEY
+Provides : NFL spreads, moneylines, totals, consensus data
+           Public betting percentages (sharp vs public money)
+```
+
+### Data Source 4: OpenWeatherMap (Optional — Free)
+```
+Purpose  : Weather factor for outdoor games
+Free tier : 1000 requests/day
+Register : https://openweathermap.org/api
+Config   : openclaw config set ydgq.weather_key YOUR_KEY
+```
+
+### API Priority
+```
+Game data + stats : BALLDONTLIE (primary)
+Odds + line movement : The Odds API (primary)
+Public betting % : TheRundown (supplementary)
+Weather : OpenWeatherMap (background layer)
+```
+
+---
+
+## 15-Factor Four-Layer Analysis Model
+
+### Core Layer (Contribute to Score — High Weight)
+
+#### Factor 1: Spread/Odds EV (Expected Value)
+```
+Data: The Odds API — compare lines across 15+ sportsbooks
+
+Step 1: Find best available line
+  Shop across DraftKings, FanDuel, BetMGM, Caesars
+  Even half-point differences matter in NFL (key numbers)
+
+Step 2: Calculate implied probability
+  Moneyline -150 → P = 150/(150+100) = 60%
+  Moneyline +130 → P = 100/(130+100) = 43.5%
+
+Step 3: Remove juice (vig)
+  Standard -110/-110 spread = 52.4% break-even
+
+Step 4: EV rating
+  EV > 0      → ✅ Positive value
+  EV > -0.03  → 🟡 Acceptable
+  EV ≤ -0.03  → ❌ Avoid
+
+Key NFL rule: ALWAYS check if spread crosses key numbers
+  -3 vs -3.5 → massive difference (field goal margin)
+  -7 vs -7.5 → significant (TD margin)
+```
+
+#### Factor 2: Injury Report
+```
+Data: BALLDONTLIE /nfl/injuries or team injury reports
+
+NFL has mandatory injury designations:
+  OUT           → Will not play (most impactful)
+  DOUBTFUL      → ~25% chance of playing
+  QUESTIONABLE  → ~50% chance of playing
+  LIMITED/Full  → Expected to play
+
+Position impact weights:
+  Starting QB out          → Win probability -25%, Total -4pts
+  RB1 out (heavy workload) → Total -2pts, rush defense teams +
+  WR1/WR2 out             → Total -1.5pts
+  LT (blindside) out       → QB under pressure, total slightly down
+  Defensive impact players → Spread adjustment 1-2pts
+
+Timing rule:
+  Wednesday report : Early info, high uncertainty
+  Thursday report  : More accurate
+  Friday report    : Most predictive (OUT/DOUBTFUL very reliable)
+  Game day report  : Official 90 min before kickoff
+```
+
+#### Factor 3: Quarterback Analysis
+```
+Data: BALLDONTLIE player stats + injury report
+
+QB is 70%+ of NFL team performance
+Analyze:
+  Recent performance (last 4 games):
+    Passer rating
+    Yards per attempt
+    TD/INT ratio
+    Completion %
+
+  Situational stats:
+    Home vs away splits
+    vs zone coverage vs man coverage
+    Under pressure completion %
+    Red zone efficiency
+
+  Current status:
+    Practice participation Wed/Thu/Fri
+    Pain management situation
+    Offensive line health (affects QB performance)
+
+Rating:
+  Elite form (top 5 QB, healthy, hot streak) → ⭐⭐⭐
+  Starting, healthy, average form            → ⭐⭐
+  Starting but limited/hurt                  → ⭐
+  Backup QB starting                         → 🔴 Major flag
+```
+
+#### Factor 4: Recent Form (Last 4 Games)
+```
+Data: BALLDONTLIE game logs
+
+NFL sample size is small — 4 games is significant
+
+Analyze separately:
+  Offensive performance:
+    Points scored per game
+    Yards per game
+    3rd down conversion rate
+    Red zone TD rate (not just %)
+
+  Defensive performance:
+    Points allowed per game
+    Yards allowed per game
+    Sacks per game
+    Turnovers forced
+
+  ATS record (last 4):
+    Cover rate matters as much as win rate
+
+Rating scale:
+  3-4 covers in last 4   → 🔥 Hot ATS team
+  2 covers in last 4     → ✅ Neutral
+  0-1 covers in last 4   → ❌ Cold ATS team
+```
+
+#### Factor 5: Head-to-Head History
+```
+Data: BALLDONTLIE historical games
+
+Focus on:
+  Last 5 meetings (prioritize same-stadium matchups)
+  ATS record in the series
+  Total scoring trends (games going Over/Under)
+  Specific scheme matchup history
+
+Key insight:
+  Certain coaches have long-term edges vs specific schemes
+  Some teams consistently cover/fail to cover in rivalries
+  Divisional games (play twice/year) → extra H2H relevance
+```
+
+#### Factor 6: Advanced Metrics
+```
+Data: BALLDONTLIE advanced stats
+
+NFL-specific advanced metrics:
+  DVOA (Defense-adjusted Value Over Average):
+    Measures efficiency vs league average
+    Offense DVOA / Defense DVOA / Special Teams DVOA
+
+  EPA (Expected Points Added):
+    Per play efficiency metric
+    Passing EPA / Rushing EPA / Defensive EPA
+
+  Success Rate:
+    % of plays gaining 40%+ of yards needed on 1st down
+    50%+ on 2nd down / 100%+ on 3rd/4th down
+
+  Pressure Rate:
+    % of dropbacks QB faces pressure
+    Pass rush win rate
+
+Rating interpretation:
+  Top 10 offense DVOA + Bottom 10 defense DVOA faced → ⭐⭐⭐
+  Top 10 EPA/play team                               → Strong indicator
+```
+
+---
+
+### Adjustment Layer (Modify Weights — Medium Impact)
+
+#### Factor 7: Motivation & Situation Analysis
+```
+Data: BALLDONTLIE standings
+
+Critical NFL situations:
+
+  Must-win game:
+    Team eliminated from playoffs if they lose → +15% motivation
+    Single elimination playoff game → Maximum intensity
+
+  Nothing to play for:
+    Clinched #1 seed, resting starters → 🔴 Major flag
+    Eliminated from playoffs → motivation drops significantly
+    Late season back-to-back road games when eliminated → fade
+
+  Revenge game:
+    Team playing former coach/GM → slight motivation edge
+    Team coming off embarrassing loss → motivated to respond
+
+  Division game:
+    Extra familiarity hurts home advantage slightly
+    But playoff implications amplify intensity
+
+  Trap game:
+    Big favourite facing weak opponent BEFORE major rival game
+    → Historically covers less (~45% vs 52% average)
+```
+
+#### Factor 8: Schedule & Fatigue
+```
+Data: BALLDONTLIE schedule endpoint
+
+NFL schedule factors:
+
+  Short week (Thursday Night Football):
+    Teams playing Thursday after Sunday → fatigue significant
+    Especially affects defensive players
+    Home team has slight edge (no travel on short week)
+
+  Cross-country travel:
+    East coast team to West coast: slight fatigue factor
+    Time zone changes affect sleep/performance
+
+  Bye week advantage:
+    Team coming off bye → well-rested, extra prep
+    Historically covers at higher rate
+    Opponent coming off bye → neutralizes home advantage
+
+  Back-to-back road games:
+    Second consecutive away game → performance dip
+
+Rating:
+  Coming off bye vs team on short week → ⭐⭐⭐ situation edge
+  Thursday Night Football road team    → 🔴 Fade indicator
+```
+
+#### Factor 9: Home/Away Factor
+```
+Data: BALLDONTLIE team stats (home/away splits)
+
+NFL home field:
+  Average home advantage: ~2.5-3 points
+  BUT varies significantly by stadium/crowd
+
+Strong home advantages:
+  Kansas City (Arrowhead) → loudest stadium, opposing QBs struggle
+  Seattle (CenturyLink)   → crowd noise disrupts snaps
+  Buffalo (Highmark)      → cold weather, crowd intensity
+  New Orleans (Caesars)   → dome advantage for Saints scheme
+
+Dome teams playing outdoors:
+  Significant disadvantage in cold/rain/wind
+
+Away team last 3 road games cover rate:
+  3/3 covers away → 🔥 Road warriors
+  0/3 covers away → ❌ Home-only team
+```
+
+#### Factor 10: Weather Impact
+```
+Data: OpenWeatherMap
+
+NFL weather is uniquely important:
+
+Wind (most critical):
+  < 10 mph → negligible impact
+  10-20 mph → slight impact on deep passing, field goals
+  20-30 mph → significant impact on passing totals
+  > 30 mph → major impact → fade Overs, lean Under strongly
+
+  Wind threshold rule:
+  Wind > 20mph → subtract 3-4 points from total
+  Wind > 30mph → subtract 6-7 points from total
+
+Rain/Snow:
+  Heavy rain → similar to moderate wind
+  Snow → slippery field affects both passing and rushing
+
+Temperature:
+  Below 20°F → ball handling issues, affects kicking game
+  Dome games → no weather factor
+
+  Key: Both teams play in same weather
+  But passing-heavy teams hurt MORE by bad weather
+```
+
+#### Factor 11: Coaching & Scheme Matchup
+```
+Data: Historical data from BALLDONTLIE
+
+NFL coaching edge factors:
+
+  ATS record by coach (career + last 3 years):
+    Some coaches consistently beat/miss spreads
+    Andy Reid: historically strong ATS as favourite
+    Bill Belichick: historically strong as underdog
+
+  Scheme matchups:
+    Zone-heavy defense vs RPO-heavy offense → slight defense edge
+    4-3 vs power running → historical matchup data
+    Man coverage team vs elite slot WR → receiver advantage
+
+  In-game adjustments:
+    Coaches with strong halftime adjustment track record
+    → More likely to cover in second half
+
+  New coordinator effect:
+    First year OC/DC → higher variance, fade if spread large
+```
+
+---
+
+### Background Layer (Display Only — No Calculation Impact)
+
+#### Factor 12: Market Movement & Sharp Money
+```
+Data: The Odds API (line movement) + TheRundown (public %)
+
+Most valuable background signal in NFL:
+
+Line movement analysis:
+  Line opened Chiefs -3, now -5 → public/sharp money on Chiefs
+  Line opened Chiefs -7, now -5.5 → reverse line movement
+    → Sharp money on Raiders despite public on Chiefs
+    → Reverse line movement = strongest signal
+
+Public betting %:
+  If 75%+ of public on Chiefs BUT line moved toward Raiders
+  → Classic "fade the public" situation
+  → Sharps taking Raiders → lean Raiders ATS
+
+Steam moves:
+  Rapid line movement across multiple books simultaneously
+  → Large sharp syndicate placing coordinated bets
+  → Follow the steam direction
+
+Key signal tiers:
+  Reverse line movement + low public %  → ⭐⭐⭐ Sharp signal
+  Line movement matches public money    → 🟡 Public play
+  No movement                           → Neutral
+```
+
+#### Factor 13: Red Zone & Turnover Efficiency
+```
+Data: BALLDONTLIE advanced stats
+
+Highly predictive for totals and spreads:
+
+Red zone TD rate (not just %)
+  Top 10 red zone offense → scores more TDs vs FGs → more points
+  Bottom 10 red zone defense → gives up TDs → push Overs
+
+Turnover differential (last 4 games):
+  +3 or better  → team running hot (may regress)
+  -3 or worse   → team due for positive regression
+
+Fumble recovery luck:
+  Teams recover ~50% of fumbles long-term
+  Team recovering 80% recently → likely to regress
+
+Note: Display as context — does not alter spread recommendation
+but heavily influences total recommendation
+```
+
+#### Factor 14: Referee Tendencies
+```
+Data: NFL referee assignments (released Tuesday each week)
+
+Key referee stats (season averages):
+  Penalties per game (high = flag-heavy crew)
+  Offensive holding calls
+  Pass interference frequency
+  Overtime rate
+  Points per game in their games
+
+Flag-heavy crew → slight Over lean (more plays from penalties)
+Clean crew → slight Under lean
+
+Note: Display only — does not modify recommendation
+```
+
+#### Factor 15: Special Teams & Field Position
+```
+Data: BALLDONTLIE special teams stats
+
+Often overlooked but impacts close games:
+
+Field goal kicker accuracy:
+  Kicker > 90% accuracy → reliable scoring → affects close game ATS
+  Kicker < 75% accuracy + cold weather → points left off board
+
+Punt/kick return average:
+  Elite returner → hidden field position advantage
+
+Opponent kick coverage:
+  Poor coverage team → boosts return game impact
+
+Note: Display only — context for close spread games
+```
+
+---
+
+## Composite Score Calculation
+
+```
+Base score (Core Layer — 80% weight):
+  Spread EV               × 20%
+  Injury report           × 20%
+  QB analysis             × 15%
+  Recent form (ATS)       × 15%
+  H2H history             × 5%
+  Advanced metrics (DVOA/EPA) × 5%
+
+Adjustment layer (max ±20%):
+  Motivation/situation    ± max 8%
+  Schedule/fatigue        ± max 5%
+  Home/away factor        ± max 4%
+  Weather impact          ± max 5%
+  Coaching/scheme         ± max 3%
+
+Recommendation strength:
+  85-100 → ⭐⭐⭐ Strong play
+  70-84  → ⭐⭐   Recommended
+  55-69  → ⭐     Consider
+  0-54   → ✗     Skip
+
+Key NFL rule: If starting QB is OUT or DOUBTFUL
+  → Automatically cap composite score at 60 max
+  → Flag as HIGH VARIANCE game
+```
+
+---
+
+## Key Numbers Alert System
+
+```
+NFL spreads crossing key numbers trigger automatic alerts:
+
+🚨 KEY NUMBER ALERT: -3
+  Most common NFL margin (field goal)
+  -3 is worth 0.5-1.5 points of extra value
+  Getting +3 vs +2.5 = significant edge
+  Laying -3 vs -3.5 = significant risk
+
+🚨 KEY NUMBER ALERT: -7
+  Second most common margin (touchdown)
+  Similar logic applies
+
+⚠️ NEAR KEY NUMBER: -2.5 or -3.5
+  Shop for -3 at better price elsewhere
+
+Always check:
+  Is the spread at a key number?
+  Can I get a better number elsewhere?
+  Is teaser crossing 3 and 7 worth it?
+```
+
+---
+
+## Three Betting Strategies
+
+### Safe Strategy
+```
+Selection criteria:
+  Composite score ≥ 75
+  Spread EV ≥ -0.03
+  No starting QB injury flag
+  No Thursday Night road game flag
+  No "nothing to play for" motivation flag
+  Preferred: ATS favourite or slight underdog (+3 to -6.5)
+
+Goal: Highest hit rate
+Typical: 2-4 game parlay or individual spread plays
+```
+
+### Balanced Strategy
+```
+Main picks: Composite score ≥ 65
+Value picks (1-2 legs):
+  Totals with strong weather/pace justification
+  Moneyline underdog with reverse line movement
+  Teaser crossing key numbers 3 and 7
+
+Target total odds: Safe odds × 1.5~2.5x
+Goal: Balance hit rate and payout
+```
+
+### Value Strategy
+```
+Main picks: Composite score ≥ 55
+Contrarian picks (1-2 legs):
+  Reverse line movement plays (sharp money)
+  Underdog in trap game situation
+  Bad weather Under (wind > 20mph)
+  Same-game parlay with correlated outcomes
+    (e.g. underdog wins + game goes Under)
+
+Target total odds: Safe odds × 3x+
+Goal: Maximum return using sharp signals
+```
+
+---
+
+## Output Format (Multi-Platform Adaptive)
+
+### Supported Platforms
+```
+Messaging : WhatsApp, Telegram, Discord, Slack, iMessage, Signal
+Work apps : Feishu (Lark), DingTalk, WeCom
+Web/App   : OpenClaw Web UI, Mobile App
+Developer : CLI, API integration
+```
+
+### Single Game Analysis Card
+```
+⚡ Kansas City Chiefs vs Buffalo Bills
+NFL Divisional Round · 2026-01-18 18:30 ET
+─────────────────────────────────────
+Odds (Best Available)
+Spread : Chiefs -3 (-108) @ DraftKings   🚨 KEY NUMBER
+         Bills  +3 (-112) @ FanDuel
+Moneyline: Chiefs -155 / Bills +132
+Total  : 50.5 (-110/-110)
+─────────────────────────────────────
+Core Intel
+✅ QB : Mahomes healthy, full practice all week
+✅ QB : Allen healthy, limited Wed but full Thu/Fri
+🟠 Injury : Bills WR Diggs — Questionable (knee)
+🔥 Form : Chiefs 3-1 ATS last 4 / Bills 2-2 ATS
+⭐⭐⭐ Advanced: Chiefs top 5 DVOA offense, Bills top 3 defense
+─────────────────────────────────────
+Adjustments
+Motivation : AFC title game — maximum intensity both sides
+Fatigue    : Both teams on full rest ✅
+Home factor: Arrowhead — 3rd loudest stadium, Bills -0.5pts
+Weather    : 28°F, Wind 22mph → ⚠️ subtract 3pts from total
+─────────────────────────────────────
+Background
+📈 Line moved: Chiefs opened -1.5 → now -3
+   60% public on Chiefs, but line moved to 3
+   🟡 Slight public play — not strong sharp signal
+🟥 Referee: Carl Cheffers crew — 14.2 pts/game avg
+   Flag rate: Average (neutral)
+🏈 ST: Chiefs kicker Harrison Butker 94% on season ✅
+─────────────────────────────────────
+Composite Score: 78/100  ⭐⭐
+🚨 KEY NUMBER: Chiefs -3 is at key number
+Best Bet : Bills +3 (value at key number, line moved FROM +1.5)
+Total    : Under 50.5 (wind 22mph, subtract ~3pts → effective 47.5)
+```
+
+### Parlay Summary Card
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ YDGQ NFL Tipster
+━━━━━━━━━━━━━━━━━━━━━━━━━
+📅 Wild Card Weekend · $20 · 3-team parlay
+
+━━ SAFE PARLAY ⭐⭐⭐ ━━
+✅ Bills +3  @ FanDuel    (score: 78)
+✅ Eagles -6.5 @ DraftKings (score: 82)
+✅ Under 47.5 Ravens/Steelers (score: 75)
+──────────────────────────
+Total odds : +523 (~6.23x)
+Est. return: $124.60
+Hit rate   : ~28%
+
+━━ BALANCED PARLAY ⭐⭐ ━━
+✅ Bills +3  @ FanDuel
+✅ Eagles -6.5 @ DraftKings
+🟡 49ers ML +145 (reverse line movement)
+──────────────────────────
+Total odds : +1050 (~11.5x)
+Est. return: $230
+Hit rate   : ~18%
+
+━━ VALUE PARLAY ⭐ ━━
+✅ Bills +3
+🔴 Browns +7.5 (sharp reverse line movement)
+🔴 Under 38.5 Bills/Chiefs (22mph wind)
+──────────────────────────
+Total odds : +2200 (~23x)
+Est. return: $460
+Hit rate   : ~8%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+🚨 Key Number Alert: Bills +3 crosses key number
+💨 Weather Alert: Wind 22mph → Under lean
+📈 Sharp Alert: Browns reverse line movement
+⚠️ Verify lines — odds shift frequently in NFL
+━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+---
+
+## Memory System
+
+### File Structure
+```
+~/.openclaw/memory/you-dong-ge-qiu-nfl/
+  ├── bets.json          # Full bet history
+  ├── stats.json         # Aggregated statistics
+  └── preferences.json   # User preferences
+```
+
+### bets.json
+```json
+{
+  "bets": [
+    {
+      "id": "bet_20260118_001",
+      "created_at": "2026-01-18T14:00:00Z",
+      "type": "Safe",
+      "sport": "NFL",
+      "currency": "USD",
+      "matches": [
+        {
+          "game_id": "nfl_20260118_kc_buf",
+          "home": "Kansas City Chiefs",
+          "away": "Buffalo Bills",
+          "bet_type": "Spread",
+          "pick": "Bills +3",
+          "odds_american": +112,
+          "odds_decimal": 2.12,
+          "bookmaker": "FanDuel",
+          "key_number_alert": true,
+          "key_intel": "Bills +3 at key number, line moved from +1.5",
+          "composite_score": 78,
+          "actual_score": null,
+          "actual_result": null,
+          "match_result": null
+        }
+      ],
+      "stake": 20,
+      "total_odds_decimal": 6.23,
+      "status": "pending",
+      "payout": null,
+      "profit_loss": null,
+      "result_checked_at": null
+    }
+  ]
+}
+```
+
+### stats.json
+```json
+{
+  "total_bets": 0,
+  "total_stake": 0,
+  "total_payout": 0,
+  "profit_loss": 0,
+  "roi_percent": 0,
+  "win_count": 0,
+  "lose_count": 0,
+  "pending_count": 0,
+  "win_rate_percent": 0,
+  "currency": "USD",
+  "by_type": {
+    "Safe":    {"bets":0,"wins":0,"stake":0,"payout":0,"roi":0},
+    "Balanced":{"bets":0,"wins":0,"stake":0,"payout":0,"roi":0},
+    "Value":   {"bets":0,"wins":0,"stake":0,"payout":0,"roi":0}
+  },
+  "by_bet_type": {
+    "Spread": {"bets":0,"wins":0},
+    "Moneyline": {"bets":0,"wins":0},
+    "Over/Under": {"bets":0,"wins":0},
+    "Player Props": {"bets":0,"wins":0},
+    "Same-Game Parlay": {"bets":0,"wins":0},
+    "Teaser": {"bets":0,"wins":0},
+    "Futures": {"bets":0,"wins":0}
+  },
+  "by_week": {},
+  "ats_record": {"covers":0,"pushes":0,"losses":0},
+  "best_win": {"amount":0,"date":"","detail":""},
+  "longest_win_streak": 0,
+  "current_streak": 0,
+  "last_updated": ""
+}
+```
+
+### preferences.json
+```json
+{
+  "default_stake": 20,
+  "default_legs": 3,
+  "default_style": "Balanced",
+  "currency": "USD",
+  "odds_format": "american",
+  "favorite_teams": [],
+  "home_state": "",
+  "preferred_books": ["DraftKings", "FanDuel"],
+  "show_background_layer": true,
+  "key_number_alerts": true,
+  "language": "en"
+}
+```
+
+### Memory Commands
+
+| User says | Skill action |
+|-----------|-------------|
+| "log it" / "placed Safe parlay" | Write to bets.json, status=pending |
+| "did I cover?" / "check results" | Auto-fetch results, reconcile ATS |
+| "won" / "hit $XX" | Manual update status=win |
+| "lost" / "didn't cover" | Manual update status=loss |
+| "my record" / "ATS record" / "stats" | Read stats.json, output record card |
+| "I like the Chiefs" | Update favorite_teams |
+| "I'm in New York" | Update home_state (legal betting check) |
+
+---
+
+## Auto Result Check Module
+
+### Trigger words
+```
+did I cover / did they cover / check results / how did I do
+did the under hit / final score / results in / settle my bets
+```
+
+### Execution Flow
+```
+Step 1: Read bets.json — find all status=pending
+
+Step 2: Query BALLDONTLIE for final scores
+  GET /nfl/games?game_id=ID
+  Only process if game_status = Final
+
+Step 3: Reconcile each bet
+  Spread: Apply spread to final score
+    Home -6.5 → home must win by 7+
+    Away +6.5 → away must lose by 6 or fewer (or win)
+    Push (exact number) → refund this leg
+
+  Moneyline: Winner covers
+  Total: Sum both scores vs line
+
+Step 4: Parlay settlement
+  All legs cover → WIN
+  Any leg loses → LOSS
+  Push leg → reduce parlay by 1 leg, recalculate
+
+Step 5: Update records + output result card
+```
+
+### Result Card
+```
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ YDGQ NFL · Result Report
+━━━━━━━━━━━━━━━━━━━━━━━━
+📅 2026-01-18  Safe 3-team  $20
+
+✅ Bills +3 vs Chiefs  Final: Chiefs 27-24
+   Bills covered by 0 → PUSH (refunded this leg)
+✅ Eagles -6.5 vs Giants  Final: Eagles 31-17
+   Eagles won by 14 → COVERED ✓
+❌ Under 47.5 Ravens/Steelers  Final: 28-24 = 52pts
+   52 > 47.5 → OVER (didn't cover) ✗
+
+Result : Push leg removed → 2-team parlay
+         Eagles covered, Under missed
+         1/2 remaining legs → ❌ LOSS
+P&L    : -$20
+─────────────────────────
+📊 Running Record
+Bets  : 8  ATS: 14-10-2  Win rate: 58%
+Staked: $160  Return: $178
+ROI   : +11%  Streak: 1 loss
+─────────────────────────
+💡 Under miss: Wind was 22mph but 52pts scored.
+   High-scoring 4th quarter bucked the trend.
+   Weather unders hit ~58% in wind > 20mph ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+---
+
+## Record Card
+```
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ YDGQ NFL · My Record
+━━━━━━━━━━━━━━━━━━━━━━━━
+📊 Total bets : XX   Staked: $XXX
+🏆 ATS record : XX-XX-XX  (W-L-Push)
+💰 Total return: $XXX
+📈 ROI        : XX%
+🔥 Current streak: XX (W/L)
+────────────────────────
+By strategy:
+  Safe     : XX bets  XX% win  XX% ROI
+  Balanced : XX bets  XX% win  XX% ROI
+  Value    : XX bets  XX% win  XX% ROI
+────────────────────────
+By bet type:
+  Spread (ATS) : XX-XX-XX
+  Moneyline    : XX-XX
+  Over/Under   : XX-XX
+  Player Props : XX-XX
+  Parlays      : XX-XX
+────────────────────────
+🏅 Best single win: $XXX (date)
+🚨 Key number alerts triggered: XX
+━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+---
+
+## API Call Optimization
+
+```
+Per game analysis: ~4-6 calls
+  1. BALLDONTLIE /nfl/games      → Schedule + scores
+  2. BALLDONTLIE /nfl/injuries   → Injury report
+  3. BALLDONTLIE /nfl/stats      → Team/player stats
+  4. The Odds API /odds          → Lines from 15+ books
+  5. TheRundown /consensus       → Public % (optional)
+  6. OpenWeatherMap /forecast    → Weather (outdoor games only)
+
+BALLDONTLIE free tier → sufficient for daily use
+The Odds API free tier (500/month) → ~16 games/month fully analyzed
+```
+
+---
+
+## Error Handling
+```
+No BALLDONTLIE key:
+→ "Get your free key at balldontlie.io
+   openclaw config set ydgq.balldontlie_key YOUR_KEY"
+
+No Odds API key:
+→ "Get 500 free requests/month at the-odds-api.com
+   openclaw config set ydgq.odds_api_key YOUR_KEY
+   (Without this, odds analysis will be limited)"
+
+Game not found:
+→ "Game not found — check team name spelling
+   Try: 'Chiefs vs Bills' or 'Kansas City vs Buffalo'"
+
+Injury report not yet released:
+→ "Injury report releases Wednesday — check back then
+   Current analysis based on available data"
+
+Preseason game detected:
+→ ⚠️ "Preseason game — starters typically rest
+   Betting lines are less reliable in preseason
+   Reduce confidence significantly"
+
+Memory file missing:
+→ Create blank file silently
+
+Push result:
+→ Automatically handled — refund leg in parlay,
+   full refund on straight bet
+```
+
+---
+
+## Installation
+
+```bash
+# Global install
+mkdir -p ~/.openclaw/skills/you-dong-ge-qiu-nfl
+cp SKILL.md ~/.openclaw/skills/you-dong-ge-qiu-nfl/
+
+# Configure API keys
+openclaw config set ydgq.balldontlie_key YOUR_KEY    # Free — required
+openclaw config set ydgq.odds_api_key YOUR_KEY       # Free — recommended
+openclaw config set ydgq.rundown_key YOUR_KEY        # Free — optional
+openclaw config set ydgq.weather_key YOUR_KEY        # Free — optional
+
+# Connect your platform
+openclaw config set telegram.token YOUR_BOT_TOKEN   # Telegram
+openclaw plugins install @larksuiteoapi/feishu-openclaw-plugin  # Feishu
+openclaw gateway restart
+```
+
+Verify: Send "give me NFL picks for Sunday" on any connected platform ⚡
+
+---
+
+## Disclaimer
+
+*YDGQ NFL Tipster is a data analysis tool only. It does not accept wagers or operate as a sportsbook.*
+
+*Sports betting involves financial risk. Past analysis performance does not guarantee future results.*
+
+*NFL betting is legal in 38+ US states. Laws vary — always verify your state's regulations before placing any wagers. Key states WITHOUT legal sports betting as of 2026: California, Texas, Georgia, Alabama, Alaska, Hawaii, Idaho, Minnesota, Oklahoma, South Carolina, Utah.*
+
+*Bet responsibly. Never bet more than you can afford to lose.*
+- *US: National Problem Gambling Helpline — 1-800-522-4700*
+- *Canada: ConnexOntario — 1-866-531-2600*
+- *UK: GamCare — gamcare.org.uk*
+- *Global: Gamblers Anonymous — gamblersanonymous.org*
+
+*Minimum legal betting age: 21 in most US states (18 in some). Not for use by minors.*
